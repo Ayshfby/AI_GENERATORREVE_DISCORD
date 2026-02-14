@@ -22,15 +22,13 @@ async def halo(ctx):
     await ctx.send(f"Halo {ctx.author.mention} 👋")
 
 #jika user mengetik"!info" maka kode akan mengirimkan pesan, kode ini digunakan untuk memberi arahan ttg perintah yang ada
-@bot.command(name="info")
+@bot.command(name="start")
 async def info(ctx):
     await ctx.send(
         "Berikut adalah perintah yang dapat membantu kamu:\n\n"
-        "!new_project - menambah proyek\n"
-        "!projects - melihat semua proyek\n"
-        "!update_projects - update proyek\n"
-        "!skills - hubungkan skill\n"
-        "!delete - hapus proyek\n"
+        "!ping - mengirim pong\n"
+        "!halo - mengirim halo\n"
+        "!gambar... - ketik kata gambar dan masukkan keinginan kamu untuk generate gambar\n"
     )
     
 @bot.command()

@@ -29,6 +29,9 @@ def generate_picture (prompt):
     )
 
     result = response.json()
+    print(f"Request ID: {result['request_id']}")
+    print(f"Credits used: {result['credits_used']}")
+    print(f"Credits remaining: {result['credits_remaining']}")
 
     if result.get("content_violation"):
         return None
@@ -41,35 +44,3 @@ def generate_picture (prompt):
         f.write(image_bytes)
 
     return filename
-
-#kalo mau ga kehubung ke dc
-
-# Make the API request
-    #try:
-        #response = requests.post("https://api.reve.com/v1/image/create", headers=headers, json=payload)
-        #response.raise_for_status()  # Raises an HTTPError for bad responses
-
-    # Parse the response
-        #result = response.json()
-        #print(f"Request ID: {result['request_id']}")
-        #print(f"Credits used: {result['credits_used']}")
-        #print(f"Credits remaining: {result['credits_remaining']}")
-
-        #if result.get('content_violation'):
-            #print("Warning: Content policy violation detected")
-        #else:
-            #print("Image generated successfully!")
-        # The base64 image data is in result['image']
-
-            #image_base64 = result["image"]   # atau result["data"][0]["b64_json"] (tergantung API)
-            #image_bytes = base64.b64decode(image_base64)
-
-            #with open(".png", "wb") as f:
-                #f.write(image_bytes)
-
-            #print("Gambar disimpan sebagai hasil.png")
-
-    #except requests.exceptions.RequestException as e:
-        #print(f"Request failed: {e}")
-    #except json.JSONDecodeError as e:
-        #print(f"Failed to parse response: {e}")	
